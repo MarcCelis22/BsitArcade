@@ -89,7 +89,7 @@ The original MySQL course export `database/db_project.sql` was not present when 
 ## Deployment
 
 1. Push the repository to GitHub. Verify `.env` files are ignored and only `.env.example` files are committed.
-2. Deploy `server/` as a Vercel project. Set `DATABASE_URL` to the Supabase **Transaction pooler** connection string, and set `CLIENT_URL` in the server project's environment variables.
+2. Deploy `server/` as a Vercel project. Set `DATABASE_URL` to the Supabase **Transaction pooler** connection string. Set `DATABASE_CA_CERT` to the full server root certificate downloaded from Supabase Database Settings so the API can verify the database's TLS certificate. Set `CLIENT_URL` after deploying the client.
 3. Deploy `client/` as a separate Vercel project. Set `VITE_API_URL` to the deployed API URL including `/api` (for example, `https://your-api.vercel.app/api`).
 4. Set the server's `CLIENT_URL` to the deployed client URL and redeploy the API.
 5. Test search, detail, add (including an invalid form), edit, and delete on the hosted site at desktop and 360px mobile widths.
