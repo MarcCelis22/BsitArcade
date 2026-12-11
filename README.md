@@ -89,6 +89,8 @@ The original MySQL course export `database/db_project.sql` was not present when 
 
 ## Deployment
 
+> **Access note:** Game create, edit, and delete endpoints are currently public. Anyone who can reach the deployed API can change the catalog; CORS is not an access-control mechanism.
+
 1. Push the repository to GitHub. Verify `.env` files are ignored and only `.env.example` files are committed.
 2. Deploy `server/` as a Vercel project. Set `DATABASE_URL` to the Supabase **Transaction pooler** connection string and `DATABASE_CA_CERT` to the full server root certificate downloaded from Supabase Database Settings so the API can verify the database's TLS certificate. Set `CLIENT_URL` after deploying the client.
 3. Deploy `client/` as a separate Vercel project. Set `VITE_API_URL` to the deployed API origin without `/api` (for example, `https://your-api.vercel.app`).
