@@ -1,8 +1,11 @@
-const defaultApiUrl = import.meta.env.DEV ? '' : 'http://localhost:3000';
-const API_URL = (import.meta.env.VITE_API_URL || defaultApiUrl).replace(/\/+$/, '');
+const API_URL = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 const REQUEST_TIMEOUT_MS = 10000;
 
 async function request(path, options = {}) {
+  if (!import.meta.env.DEV && !API_URL) {
+    throw new Error('The game service URL is not configured. Set VITE_API_URL in the client deployment and redeploy.');
+  }
+
   let response;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
