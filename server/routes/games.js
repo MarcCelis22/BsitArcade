@@ -1,7 +1,6 @@
 const express = require('express');
 const { query } = require('../db');
 const { parseGameId, validateGameInput } = require('../validation');
-const { requireAuth } = require('../auth');
 
 const router = express.Router();
 
@@ -94,7 +93,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-router.post('/', requireAuth, async (req, res) => {
+router.post('/', async (req, res) => {
   const game = validateBody(req, res);
   if (!game) return;
 
@@ -120,7 +119,7 @@ router.post('/', requireAuth, async (req, res) => {
   }
 });
 
-router.put('/:id', requireAuth, async (req, res) => {
+router.put('/:id', async (req, res) => {
   const id = parseGameId(req.params.id);
   if (id === null) return res.status(400).json({ error: { message: 'Game ID is invalid.' } });
   const game = validateBody(req, res);
@@ -152,7 +151,7 @@ router.put('/:id', requireAuth, async (req, res) => {
   }
 });
 
-router.delete('/:id', requireAuth, async (req, res) => {
+router.delete('/:id', async (req, res) => {
   const id = parseGameId(req.params.id);
   if (id === null) return res.status(400).json({ error: { message: 'Game ID is invalid.' } });
 

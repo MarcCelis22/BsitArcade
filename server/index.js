@@ -1,11 +1,8 @@
 require('dotenv').config();
 
 const cors = require('cors');
-const cookieParser = require('cookie-parser');
 const express = require('express');
 const { query } = require('./db');
-const { requireTrustedOrigin } = require('./auth');
-const authRouter = require('./routes/auth').router;
 const gamesRouter = require('./routes/games');
 
 const app = express();
@@ -23,9 +20,6 @@ app.use(cors({
   }
 }));
 app.use(express.json({ limit: '100kb' }));
-app.use(cookieParser());
-app.use('/api', requireTrustedOrigin);
-
 app.get('/api/health', async (req, res) => {
   try {
     await query('SELECT 1');
@@ -36,7 +30,6 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
-app.use('/api/auth', authRouter);
 app.use('/api/games', gamesRouter);
 
 app.get('/api/categories', async (req, res) => {
