@@ -111,5 +111,6 @@ The original MySQL course export `database/db_project.sql` was not present when 
 - GitHub repository: https://github.com/MarcCelis22/BsitArcade
 - <img width="1887" height="882" alt="Screenshot 2026-12-15 091733" src="https://github.com/user-attachments/assets/101a28da-9ba3-40a1-88b0-d89aecef998f" />
 <img width="1836" height="877" alt="Screenshot 2026-12-15 092213" src="https://github.com/user-attachments/assets/d5c1307a-f5eb-4e40-b9a6-673eb7c6987d" />
+<img width="962" height="2046" alt="e53f7d1c-0e57-45d8-a205-eeb866fa114a" src="https://github.com/user-attachments/assets/3406c51e-ac39-4894-a7eb-66eb5b5ccdf2" />
 
 - Each member submited an individual 200–300 word reflection as required by the course.
